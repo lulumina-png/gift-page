@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+    <meta charset="UTF-8">
+    <title>مسابقة الرابط</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            text-align: center;
+            padding-top: 100px;
+            background-color: #f0f8ff;
+        }
+        h1 {
+            font-size: 2em;
+            color: #333;
+        }
+        p {
+            font-size: 1.2em;
+            color: #555;
+        }
+        button {
+            padding: 15px 30px;
+            font-size: 1.2em;
+            cursor: pointer;
+            background-color: #4CAF50;
+            color: white;
+            border: none;
+            border-radius: 8px;
+        }
+        button:disabled {
+            background-color: #888;
+            cursor: not-allowed;
+        }
+    </style>
+</head>
+<body>
+
+    <h1>اضغط على الزر للفوز بالجائزة!</h1>
+    <button id="claimBtn">اضغط هنا</button>
+    <p id="message"></p>
+
+    <script>
+        // متغير لتحديد إذا أحد فاز بالفعل
+        let isClaimed = false;
+
+        document.getElementById('claimBtn').addEventListener('click', function() {
+            if (!isClaimed) {
+                document.getElementById('message').innerText = "🎉 مبروك! أنت الفائز! 🎉";
+                isClaimed = true;
+            } else {
+                document.getElementById('message').innerText = "❌ انتهت الجائزة!";
+            }
+        });
+    </script>
+
+</body>
+</html>
